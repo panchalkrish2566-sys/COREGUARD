@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #050c18;
+  --panel: #080f1f;
+  --border: #00ff8822;
+  --border-bright: #00ff8866;
+  --green: #00ff88;
+  --green-dim: #00ff8866;
+  --green-glow: #00ff8833;
+  --red: #ff3344;
+  --blue: #33aaff;
+  --yellow: #ffcc00;
+  --orange: #ff8800;
+  --purple: #cc88ff;
+  --text-dim: #00ff8899;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--green);
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, #00ff880a 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, #33aaff08 0%, transparent 60%);
+}
+
+header {
+  text-align: center;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #00ff880a 0%, transparent 100%);
+}
+
+header h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+header p {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  margin-top: 4px;
+  letter-spacing: 0.18em;
+}
+
+main { padding: 14px 18px; }
+
+#controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green-glow);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+button:hover::before { opacity: 1; }
+button:hover {
+  border-color: var(--green);
+  box-shadow: 0 0 12px var(--green-glow), inset 0 0 8px var(--green-glow);
+}
+button:active { transform: scale(0.97); }
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+#score {
+  border: 1px solid var(--border-bright);
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  background: #00ff880a;
+  white-space: nowrap;
+}
+
+#riskLabel { font-weight: bold; }
+#riskLabel.LOW    { color: var(--green); }
+#riskLabel.MEDIUM { color: var(--yellow); }
+#riskLabel.HIGH   { color: var(--red); animation: blink 0.8s infinite; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+@keyframes pulse-red {
+  0%   { box-shadow: 0 0 0 0 #ff334466; }
+  70%  { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+#statusBar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  margin: 5px 0 7px;
+  flex-wrap: wrap;
+}
+
+#gameMessage {
+  font-size: 0.82rem;
+  font-weight: bold;
+}
+
+#legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.dot.safe      { background: var(--green);  box-shadow: 0 0 5px var(--green); }
+.dot.infected  { background: var(--red);    box-shadow: 0 0 5px var(--red); }
+.dot.defended  { background: var(--blue);   box-shadow: 0 0 5px var(--blue); }
+.dot.cascaded  { background: var(--purple); box-shadow: 0 0 5px var(--purple); }
+.dot.attacking { background: var(--orange); box-shadow: 0 0 5px var(--orange); }
+.dot.mst       { background: var(--yellow); box-shadow: 0 0 5px var(--yellow); }
+
+#dashboard {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+#networkPanel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: inset 0 0 40px #00ff8806;
+  position: relative;
+}
+
+#attackTip {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+#networkCanvas {
+  display: block;
+  margin: auto;
+  border-radius: 6px;
+  cursor: crosshair;
+}
+
+#sidePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#metricsPanel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#metricsPanel h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin: 5px 0 2px;
+  color: var(--text-dim);
+}
+
+.metric-row span:last-child { color: var(--green); font-weight: bold; }
+.metric-row span:last-child.danger { color: var(--red); }
+.metric-row span:last-child.warn   { color: var(--yellow); }
+
+.metric-bar-wrap {
+  background: #00ff8811;
+  border-radius: 2px;
+  height: 3px;
+  margin-bottom: 7px;
+  overflow: hidden;
+}
+
+.metric-bar {
+  height: 100%;
+  background: var(--green);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 6px var(--green);
+}
+
+.integrity-bar { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+
+#logPanel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+#logPanel h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  flex-shrink: 0;
+}
+
+#logs {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-dim) transparent;
+}
+
+#logs p {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+  line-height: 1.5;
+  border-left: 2px solid var(--border);
+  padding-left: 6px;
+}
+
+#logs p.log-warn  { color: var(--yellow); border-color: var(--yellow); }
+#logs p.log-error { color: var(--red);    border-color: var(--red); }
+#logs p.log-info  { color: var(--blue);   border-color: var(--blue); }
+#logs p.log-cascade { color: var(--purple); border-color: var(--purple); }
+
+/* attacking node pulse ring drawn on canvas — no extra CSS needed */
+
+@media (max-width: 900px) {
+  #dashboard { grid-template-columns: 1fr; }
+}

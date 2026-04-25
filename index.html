@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Threat Detection System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>⬡ Cyber Threat Detection &amp; Response System</h1>
+      <p>Graph-Based Network Monitoring — BFS · DFS · MST</p>
+    </header>
+
+    <main>
+      <div id="controls">
+        <button onclick="startWaveAttack()">▶ Run DFS Attack</button>
+        <button onclick="startBFSAttack()">⬡ Analyze Spread (BFS)</button>
+        <button onclick="undoDefense()">↩ Rollback Action</button>
+        <button onclick="toggleMSTHint()">⬡ Optimize Defense (MST)</button>
+        <button onclick="resetGame()">⟳ Reset System</button>
+        <span id="score">Risk: <span id="riskLabel">LOW</span></span>
+      </div>
+
+      <div id="statusBar">
+        <div id="waveDisplay">Scenario: Idle</div>
+        <div id="stackDisplay">Action Stack: [ empty ]</div>
+        <div id="gameMessage"></div>
+      </div>
+
+      <div id="legend">
+        <span><span class="dot safe"></span> Secure</span>
+        <span><span class="dot infected"></span> Compromised</span>
+        <span><span class="dot defended"></span> Protected</span>
+        <span><span class="dot cascaded"></span> Cascade Protected</span>
+        <span><span class="dot attacking"></span> Under Attack</span>
+        <span><span class="dot mst"></span> MST Edge</span>
+      </div>
+
+      <div id="dashboard">
+        <div id="networkPanel">
+          <canvas id="networkCanvas"></canvas>
+          <div id="attackTip">💡 Click any GREEN node to defend it during an attack!</div>
+        </div>
+
+        <div id="sidePanel">
+          <div id="metricsPanel">
+            <h3>System Metrics</h3>
+            <div class="metric-row">
+              <span>Threat Detection Rate</span>
+              <span id="detectionRate">0%</span>
+            </div>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar" id="detectionBar" style="width:0%"></div>
+            </div>
+
+            <div class="metric-row">
+              <span>System Integrity</span>
+              <span id="integrity">100%</span>
+            </div>
+            <div class="metric-bar-wrap">
+              <div class="metric-bar integrity-bar" id="integrityBar" style="width:100%"></div>
+            </div>
+
+            <div class="metric-row">
+              <span>Active Threats</span>
+              <span id="activeThreats">2</span>
+            </div>
+            <div class="metric-row">
+              <span>Protected Nodes</span>
+              <span id="protectedNodes">0</span>
+            </div>
+            <div class="metric-row">
+              <span>Cascade Shields</span>
+              <span id="cascadedNodes">0</span>
+            </div>
+            <div class="metric-row">
+              <span>Attack In Progress</span>
+              <span id="attackStatus">NO</span>
+            </div>
+            <div class="metric-row">
+              <span>MST Mode</span>
+              <span id="mstStatus">OFF</span>
+            </div>
+          </div>
+
+          <div id="logPanel">
+            <h3>Threat Logs</h3>
+            <div id="logs">
+              <p>[System Initialized — Awaiting Commands]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
